@@ -26,6 +26,10 @@ def draws {α : Type} (next : PCG64 → α × PCG64) (g : PCG64) (n : Nat) : Lis
 #guard_msgs in
 #eval draws PCG64.nextUInt64 (PCG64.seed 42) 3
 
+/-- info: [383329928, 3324115917, 2811363265] -/
+#guard_msgs in
+#eval draws PCG64.nextUInt32 (PCG64.seed 42) 3
+
 /-- info: [4605146395889031972, 4601577751028819070, 4605908782089624386] -/
 #guard_msgs in
 #eval (draws PCG64.uniform (PCG64.seed 42) 3).map Float.toBits

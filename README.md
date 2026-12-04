@@ -36,11 +36,12 @@ import PCG64
 
 The generator is a plain value: each draw returns the output together with the advanced generator.
 
-| Function             | numpy equivalent                         |
-| -------------------- | ---------------------------------------- |
-| `PCG64.seed n`       | `np.random.PCG64(n)`                     |
-| `PCG64.nextUInt64 g` | `PCG64(n).random_raw()`                  |
-| `PCG64.uniform g`    | `np.random.Generator(PCG64(n)).random()` |
+| Function             | numpy equivalent                                                   |
+| -------------------- | ------------------------------------------------------------------ |
+| `PCG64.seed n`       | `np.random.PCG64(n)`                                               |
+| `PCG64.nextUInt64 g` | `PCG64(n).random_raw()`                                            |
+| `PCG64.nextUInt32 g` | `np.random.Generator(PCG64(n)).integers(2 ** 32, dtype=np.uint32)` |
+| `PCG64.uniform g`    | `np.random.Generator(PCG64(n)).random()`                           |
 
 ## Development
 
@@ -51,7 +52,7 @@ lake lint    # Batteries linters
 ```
 
 `scripts/check_numpy.py` needs numpy 2.5.5. It compares, bit for bit, the first million outputs of
-`nextUInt64` and `uniform` with numpy's, for several seeds:
+`nextUInt64`, `nextUInt32` and `uniform` with numpy's, for several seeds:
 
 ```bash
 python3 scripts/check_numpy.py
