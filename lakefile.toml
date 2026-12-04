@@ -1,0 +1,20 @@
+name = "PCG64"
+defaultTargets = ["PCG64"]
+lintDriver = "batteries/runLinter"
+testDriver = "PCG64"
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "batteries"
+scope = "leanprover-community"
+rev = "v4.37.0-rc1"
+
+[[lean_lib]]
+name = "PCG64"
+
+[[lean_lib]]
+name = "PCG64Tests"
