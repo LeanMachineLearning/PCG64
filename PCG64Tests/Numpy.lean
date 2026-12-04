@@ -6,9 +6,9 @@ Authors: Gaëtan Serré
 import PCG64
 
 /-!
-# Tests against numpy
+# Tests against NumPy
 
-Each expected value is what numpy 2.5.5 gives for the seed `42`, the floats being compared through
+Each expected value is what NumPy 2.5.5 gives for the seed `42`, the floats being compared through
 their bits. `scripts/check_numpy.py` compares many more draws, for several seeds.
 -/
 

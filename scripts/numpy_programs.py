@@ -1,4 +1,4 @@
-"""The programs of `NumpyPrograms.lean`, written with numpy.
+"""The programs of `NumpyPrograms.lean`, written with NumPy.
 
 Each program of `PROGRAMS` takes a seed and a number of draws, and returns the lines that its Lean
 counterpart prints.
@@ -13,7 +13,7 @@ def raw(seed, n):
 
 
 def raw32(seed, n):
-    """The outputs of `PCG64.nextUInt32`, through numpy's `next_uint32`."""
+    """The outputs of `PCG64.nextUInt32`, through NumPy's `next_uint32`."""
     bitgen = np.random.PCG64(seed)
     next32, state = bitgen.ctypes.next_uint32, bitgen.ctypes.state
     return [str(next32(state)) for _ in range(n)]

@@ -8,10 +8,10 @@ module
 import PCG64
 
 /-!
-# Programs compared with numpy
+# Programs compared with NumPy
 
 `lake exe numpy-programs <program> <seed> <n>` prints the first `n` draws of `PCG64.seed seed`, one
-per line. `scripts/numpy_programs.py` holds the same programs written with numpy, and
+per line. `scripts/numpy_programs.py` holds the same programs written with NumPy, and
 `scripts/check_numpy.py` compares the two.
 
 * `raw` prints the outputs of `nextUInt64`.

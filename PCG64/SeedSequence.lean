@@ -6,9 +6,9 @@ Authors: Gaëtan Serré
 module
 
 /-!
-# The `SeedSequence` entropy mixer of numpy
+# The `SeedSequence` entropy mixer of NumPy
 
-In numpy, the user's seed goes through `SeedSequence`, an entropy mixer whose job is to turn a
+In NumPy, the user's seed goes through `SeedSequence`, an entropy mixer whose job is to turn a
 small, structured seed (`0`, `1`, `2`, ...) into 128 well-distributed bits, so that consecutive
 seeds yield unrelated streams. The algorithm is a two-stage avalanche on 32-bit words: a pool of
 four words absorbs the entropy, every word is mixed into every other one, then the requested output
@@ -23,7 +23,7 @@ Only what seeding `PCG64` needs is implemented: no spawn keys and no child seque
 
 ## References
 
-* numpy's implementation, in
+* NumPy's implementation, in
   <https://github.com/numpy/numpy/blob/v2.5.5/numpy/random/bit_generator.pyx>
 * The design it follows: M. E. O'Neill, *Developing a seed_seq Alternative*, 2015.
   <https://www.pcg-random.org/posts/developing-a-seed_seq-alternative.html>
@@ -33,7 +33,7 @@ Only what seeding `PCG64` needs is implemented: no spawn keys and no child seque
 
 namespace PCG64
 
-/-- The entropy mixer of numpy, `numpy.random.SeedSequence`, reduced to the pool its seed is
+/-- The entropy mixer of NumPy, `numpy.random.SeedSequence`, reduced to the pool its seed is
 absorbed into. -/
 structure SeedSequence where
   /-- The mixed entropy, of length `SeedSequence.poolSize`. -/
@@ -87,7 +87,7 @@ termination_by n
 decreasing_by exact Nat.div_lt_self (by omega) (by decide)
 
 /-- Split a natural number into 32-bit words, least significant first. Zero maps to `#[0]`, as in
-numpy's `_int_to_uint32_array`. -/
+NumPy's `_int_to_uint32_array`. -/
 def toWords (n : Nat) : Array UInt32 := if n = 0 then #[0] else toWordsAux n #[]
 
 /-- Absorb an entropy array into a pool of `poolSize` words: seed the pool, then mix every word
@@ -113,11 +113,11 @@ def mixEntropy (entropy : Array UInt32) : Array UInt32 := Id.run do
       hashConst := hc
   return pool
 
-/-- The sequence numpy builds from an integer seed, i.e. `numpy.random.SeedSequence(n)`. -/
+/-- The sequence NumPy builds from an integer seed, i.e. `numpy.random.SeedSequence(n)`. -/
 def ofNat (n : Nat) : SeedSequence := ⟨mixEntropy (toWords n)⟩
 
 /-- Draw `n` 64-bit words from the pool. Each is assembled from two consecutive 32-bit outputs,
-least significant first, as numpy does when asked for `dtype=np.uint64`. -/
+least significant first, as NumPy does when asked for `dtype=np.uint64`. -/
 def generateState (s : SeedSequence) (n : Nat) : Array UInt64 := Id.run do
   let mut hashConst := initB
   let mut out := Array.emptyWithCapacity n

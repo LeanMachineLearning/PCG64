@@ -12,7 +12,7 @@ public import PCG64.SeedSequence
 
 This file implements the `PCG-XSL-RR 128/64` variant of the permuted congruential generator family
 of O'Neill, i.e. the generator known as `pcg64` in the reference C implementation and as
-`numpy.random.PCG64` in numpy, together with numpy's uniform sampler on `[0, 1)`.
+`numpy.random.PCG64` in NumPy, together with NumPy's uniform sampler on `[0, 1)`.
 
 The generator is a linear congruential generator on 128 bits,
 `state ← state * multiplier + increment`, whose state is scrambled down to 64 bits by the
@@ -23,9 +23,9 @@ native machine arithmetic.
 ## Main definitions
 
 * `PCG64`: the generator state
-* `PCG64.seed`: seeding from a natural number through numpy's `SeedSequence`, as
+* `PCG64.seed`: seeding from a natural number through NumPy's `SeedSequence`, as
   `numpy.random.PCG64(n)`
-* `PCG64.nextUInt64` / `PCG64.nextUInt32`: the 64-bit output, and numpy's 32-bit output, which
+* `PCG64.nextUInt64` / `PCG64.nextUInt32`: the 64-bit output, and NumPy's 32-bit output, which
   hands out the two halves of a 64-bit output in turn
 * `PCG64.uniform`: the next `Float` in `[0, 1)`, as `numpy.random.Generator.random`
 
@@ -34,7 +34,7 @@ native machine arithmetic.
 * M. E. O'Neill, *PCG: A Family of Simple Fast Space-Efficient Statistically Good Algorithms for
   Random Number Generation*, 2014. <https://www.pcg-random.org/paper.html>
 * The reference implementation: <https://github.com/imneme/pcg-c>
-* numpy's vendored copy, in
+* NumPy's vendored copy, in
   <https://github.com/numpy/numpy/blob/v2.5.5/numpy/random/src/pcg64/pcg64.h>
 -/
 
@@ -42,7 +42,7 @@ native machine arithmetic.
 
 /-- The state of a PCG-64 generator: a 128-bit LCG state and a 128-bit increment (which selects the
 stream and must be odd), each stored as a pair of 64-bit words, together with the one-word buffer
-numpy keeps for its 32-bit outputs, see `nextUInt32`. -/
+NumPy keeps for its 32-bit outputs, see `nextUInt32`. -/
 structure PCG64 where
   /-- High 64 bits of the LCG state. -/
   stateHi : UInt64
@@ -53,10 +53,10 @@ structure PCG64 where
   /-- Low 64 bits of the increment; it is odd for any generator built by `seedWords`. -/
   incLo : UInt64
   /-- Whether `uinteger` holds the unused upper half of the last output drawn through `nextUInt32`,
-  as the `has_uint32` field of numpy's `pcg64_state`. -/
+  as the `has_uint32` field of NumPy's `pcg64_state`. -/
   hasUInt32 : Bool := false
   /-- The upper 32 bits of the last output drawn through `nextUInt32`, meaningful only while
-  `hasUInt32` is set, as the `uinteger` field of numpy's `pcg64_state`. -/
+  `hasUInt32` is set, as the `uinteger` field of NumPy's `pcg64_state`. -/
   uinteger : UInt32 := 0
   deriving Repr, DecidableEq
 
@@ -105,10 +105,10 @@ implementation, the state is stepped before the output permutation is applied. -
   let g := g.step
   (g.output, g)
 
-/-- The next 32-bit output, together with the advanced generator, as numpy's `pcg64_next32`: a
+/-- The next 32-bit output, together with the advanced generator, as NumPy's `pcg64_next32`: a
 64-bit output is drawn and its low half returned, its high half being kept to be returned by the
 next call, which then does not step the generator. The kept half survives intermediate
-`nextUInt64` calls, as in numpy. -/
+`nextUInt64` calls, as in NumPy. -/
 @[inline] def nextUInt32 (g : PCG64) : UInt32 × PCG64 :=
   if g.hasUInt32 then
     (g.uinteger, { g with hasUInt32 := false })
@@ -116,7 +116,7 @@ next call, which then does not step the generator. The kept half survives interm
     let (x, g) := g.nextUInt64
     (x.toUInt32, { g with hasUInt32 := true, uinteger := (x >>> 32).toUInt32 })
 
-/-- The next `Float` uniform on `[0, 1)`, together with the advanced generator, as numpy's
+/-- The next `Float` uniform on `[0, 1)`, together with the advanced generator, as NumPy's
 `next_double`: the top 53 bits of a 64-bit output, scaled by `2 ^ (-53)`. -/
 @[inline] def uniform (g : PCG64) : Float × PCG64 :=
   let (x, g) := g.nextUInt64
@@ -132,7 +132,7 @@ def seedWords (stateHi stateLo seqHi seqLo : UInt64) : PCG64 :=
   let (hi, lo) := add128 incHi incLo stateHi stateLo
   step { stateHi := hi, stateLo := lo, incHi, incLo }
 
-/-- Seed a generator from a natural number as numpy's `PCG64(n)` does: the first two words drawn
+/-- Seed a generator from a natural number as NumPy's `PCG64(n)` does: the first two words drawn
 from `SeedSequence.ofNat n` give the initial state and the next two the stream. -/
 def seed (n : Nat) : PCG64 :=
   let w := (SeedSequence.ofNat n).generateState 4

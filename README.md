@@ -1,7 +1,7 @@
 # PCG64
 
 A Lean 4 implementation of the PCG-64 pseudo-random number generator (`PCG-XSL-RR 128/64`), seeded
-as in [Numpy](https://numpy.org/): `PCG64.seed n` draws exactly what [`numpy.random.PCG64(n)`](https://numpy.org/doc/stable/reference/random/bit_generators/pcg64.html#numpy.random.PCG64) draws, and
+as in [NumPy](https://numpy.org/): `PCG64.seed n` draws exactly what [`numpy.random.PCG64(n)`](https://numpy.org/doc/stable/reference/random/bit_generators/pcg64.html#numpy.random.PCG64) draws, and
 `PCG64.uniform` returns the same floats in `[0, 1)` as [`numpy.random.Generator.random`](https://numpy.org/doc/stable/reference/random/generated/numpy.random.Generator.random.html#numpy-random-generator-random), bit for bit.
 
 The 128-bit state is stored as pairs of `UInt64`, so everything compiles to native machine
@@ -36,7 +36,7 @@ import PCG64
 
 The generator is a plain value: each draw returns the output together with the advanced generator.
 
-| Function             | numpy equivalent                                                   |
+| Function             | NumPy equivalent                                                   |
 | -------------------- | ------------------------------------------------------------------ |
 | `PCG64.seed n`       | `np.random.PCG64(n)`                                               |
 | `PCG64.nextUInt64 g` | `PCG64(n).random_raw()`                                            |
@@ -47,12 +47,12 @@ The generator is a plain value: each draw returns the output together with the a
 
 ```bash
 lake build   # the library
-lake test    # spot checks against numpy, see PCG64Tests/Numpy.lean
+lake test    # spot checks against NumPy, see PCG64Tests/Numpy.lean
 lake lint    # Batteries linters
 ```
 
-`scripts/check_numpy.py` needs numpy 2.5.5. It compares, bit for bit, the first million outputs of
-`nextUInt64`, `nextUInt32` and `uniform` with numpy's, for several seeds:
+`scripts/check_numpy.py` needs NumPy 2.5.5. It compares, bit for bit, the first million outputs of
+`nextUInt64`, `nextUInt32` and `uniform` with NumPy's, for several seeds:
 
 ```bash
 python3 scripts/check_numpy.py
@@ -62,5 +62,5 @@ python3 scripts/check_numpy.py
 
 * M. E. O'Neill, *PCG: A Family of Simple Fast Space-Efficient Statistically Good Algorithms for
   Random Number Generation*, 2014. <https://www.pcg-random.org/paper.html>
-* Numpy's [`pcg64.h`](https://github.com/numpy/numpy/blob/v2.5.5/numpy/random/src/pcg64/pcg64.h)
+* NumPy's [`pcg64.h`](https://github.com/numpy/numpy/blob/v2.5.5/numpy/random/src/pcg64/pcg64.h)
   and [`SeedSequence`](https://github.com/numpy/numpy/blob/v2.5.5/numpy/random/bit_generator.pyx).
