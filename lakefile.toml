@@ -1,7 +1,7 @@
 name = "PCG64"
 defaultTargets = ["PCG64"]
 lintDriver = "batteries/runLinter"
-testDriver = "PCG64"
+testDriver = "PCG64Tests"
 
 [leanOptions]
 pp.unicode.fun = true
@@ -18,3 +18,9 @@ name = "PCG64"
 
 [[lean_lib]]
 name = "PCG64Tests"
+globs = ["PCG64Tests.+"]
+
+[[lean_exe]]
+name = "numpy-programs"
+srcDir = "scripts"
+root = "NumpyPrograms"

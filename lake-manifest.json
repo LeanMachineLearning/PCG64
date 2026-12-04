@@ -11,6 +11,6 @@
    "inputRev": "v4.37.0-rc1",
    "inherited": false,
    "configFile": "lakefile.toml"}],
- "name": "PGC64",
+ "name": "PCG64",
  "lakeDir": ".lake",
  "fixedToolchain": false}

@@ -1,4 +1,4 @@
-module  -- shake: keep-all --deprecated_module: ignore
+module
 
-public import PCG64.PCG64
+public import PCG64.Basic
 public import PCG64.SeedSequence
