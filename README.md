@@ -13,7 +13,7 @@ arithmetic. The only dependency is Batteries, used for linting.
 The CI checks the implementation on every push to `main` and every pull request, in two ways.
 
 * **Statistical quality.** The draws of `PCG64.uniform` from the seed `42` go through SmallCrush,
-  the quickest of the three main batteries of TestU01, the standard library of statistical tests
+  the quickest of the three main batteries of [TestU01](https://simul.iro.umontreal.ca/testu01/tu01.html), the standard library of statistical tests
   for random number generators. Every test passes.
 * **Fidelity to NumPy.** `lake test` checks a few draws against NumPy 2.5.5, and
   `scripts/check_numpy.py` compares, bit for bit, the first million outputs of `nextUInt64`,
@@ -73,7 +73,7 @@ python3 scripts/check_numpy.py
 `uniform-stream` writes the outputs of `uniform` to the standard output, each as the 8 bytes of its
 IEEE 754 encoding, least significant first. It writes `n` outputs if given a second argument, and
 otherwise until the reader closes the pipe. `scripts/testu01.c` reads them and runs a battery of
-[TestU01](https://simul.iro.umontreal.ca/testu01/tu01.html) on them: SmallCrush by default, Crush
+TestU01 on them: SmallCrush by default, Crush
 or BigCrush with `crush` or `big`. Its exit status is 1 if a test gives a p-value outside
 `[0.001, 0.999]`.
 
