@@ -29,3 +29,8 @@ root = "NumpyPrograms"
 name = "histogram"
 srcDir = "scripts"
 root = "Histogram"
+
+[[lean_exe]]
+name = "uniform-stream"
+srcDir = "scripts"
+root = "UniformStream"

@@ -37,3 +37,26 @@ jobs:
 
       - name: Check fidelity to NumPy
         run: '"$RUNNER_TEMP/venv/bin/python" scripts/check_numpy.py'
+
+      # TestU01 1.2.3 builds only inside its own folder, and as C17. The checksum pins the archive.
+      - name: Build TestU01
+        env:
+          TESTU01_SHA256: bc1d1dd2aea7ed3b3d28eaad2c8ee55913f11ce67aec8fe4f643c1c0d2ed1cac
+        run: |
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/TestU01.zip" \
+            https://simul.iro.umontreal.ca/testu01/TestU01.zip
+          echo "$TESTU01_SHA256  $RUNNER_TEMP/TestU01.zip" | sha256sum --check
+          unzip -q "$RUNNER_TEMP/TestU01.zip" -d "$RUNNER_TEMP"
+          cd "$RUNNER_TEMP/TestU01-1.2.3"
+          ./configure --prefix="$RUNNER_TEMP/testu01" --disable-shared CFLAGS="-O2 -std=gnu17"
+          make -j"$(nproc)"
+          make install
+
+      # `shell: bash` sets `pipefail`, so that a failure of either side of the pipe fails the step.
+      - name: Run SmallCrush on PCG64.uniform
+        shell: bash
+        run: |
+          lake build uniform-stream
+          cc -O2 -I"$RUNNER_TEMP/testu01/include" scripts/testu01.c -L"$RUNNER_TEMP/testu01/lib" \
+            -ltestu01 -lprobdist -lmylib -lm -o .lake/build/bin/testu01
+          .lake/build/bin/uniform-stream 42 | .lake/build/bin/testu01 small

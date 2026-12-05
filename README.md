@@ -3,9 +3,21 @@
 A Lean 4 implementation of the PCG-64 pseudo-random number generator (`PCG-XSL-RR 128/64`), seeded
 as in [NumPy](https://numpy.org/): `PCG64.seed n` draws exactly what [`numpy.random.PCG64(n)`](https://numpy.org/doc/stable/reference/random/bit_generators/pcg64.html#numpy.random.PCG64) draws, and
 `PCG64.uniform` returns the same floats in `[0, 1)` as [`numpy.random.Generator.random`](https://numpy.org/doc/stable/reference/random/generated/numpy.random.Generator.random.html#numpy-random-generator-random), bit for bit.
+These floats pass the SmallCrush battery of [TestU01](https://simul.iro.umontreal.ca/testu01/tu01.html).
 
 The 128-bit state is stored as pairs of `UInt64`, so everything compiles to native machine
 arithmetic. The only dependency is Batteries, used for linting.
+
+## Verification
+
+The CI checks the implementation on every push to `main` and every pull request, in two ways.
+
+* **Statistical quality.** The draws of `PCG64.uniform` from the seed `42` go through SmallCrush,
+  the quickest of the three main batteries of TestU01, the standard library of statistical tests
+  for random number generators. Every test passes.
+* **Fidelity to NumPy.** `lake test` checks a few draws against NumPy 2.5.5, and
+  `scripts/check_numpy.py` compares, bit for bit, the first million outputs of `nextUInt64`,
+  `nextUInt32` and `uniform` with NumPy's, for three seeds.
 
 <p align="center">
   <img src="assets/histogram.svg" alt="3D histogram of 1,000,000 disjoint pairs of PCG64.uniform draws on a 10 × 10 grid: every bin holds about 10,000 pairs, chi-squared test p = 0.80" width="760">
@@ -58,9 +70,30 @@ lake lint    # Batteries linters
 python3 scripts/check_numpy.py
 ```
 
+`uniform-stream` writes the outputs of `uniform` to the standard output, each as the 8 bytes of its
+IEEE 754 encoding, least significant first. It writes `n` outputs if given a second argument, and
+otherwise until the reader closes the pipe. `scripts/testu01.c` reads them and runs a battery of
+[TestU01](https://simul.iro.umontreal.ca/testu01/tu01.html) on them: SmallCrush by default, Crush
+or BigCrush with `crush` or `big`. Its exit status is 1 if a test gives a p-value outside
+`[0.001, 0.999]`.
+
+Make sure TestU01 1.2.3 is installed. Then, from the root of this repository:
+
+```bash
+lake build uniform-stream
+cc -O2 -I"$TESTU01/include" scripts/testu01.c -L"$TESTU01/lib" \
+  -ltestu01 -lprobdist -lmylib -lm -o .lake/build/bin/testu01
+.lake/build/bin/uniform-stream 42 | .lake/build/bin/testu01 small
+```
+
+The CI runs these commands.
+
 ## References
 
 * M. E. O'Neill, *PCG: A Family of Simple Fast Space-Efficient Statistically Good Algorithms for
   Random Number Generation*, 2014. <https://www.pcg-random.org/paper.html>
+* P. L'Ecuyer and R. Simard, *TestU01: A C Library for Empirical Testing of Random Number
+  Generators*, ACM Transactions on Mathematical Software 33(4), 2007.
+  <https://simul.iro.umontreal.ca/testu01/tu01.html>
 * NumPy's [`pcg64.h`](https://github.com/numpy/numpy/blob/v2.5.5/numpy/random/src/pcg64/pcg64.h)
   and [`SeedSequence`](https://github.com/numpy/numpy/blob/v2.5.5/numpy/random/bit_generator.pyx).
