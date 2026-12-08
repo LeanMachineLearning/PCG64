@@ -38,3 +38,6 @@ def draws {α : Type} (next : PCG64 → α × PCG64) (g : PCG64) (n : Nat) : Lis
 /-- info: [1204997375016922528, 1915797790937793275, 263536130769448583] -/
 #guard_msgs in
 #eval draws PCG64.nextUInt64 (PCG64.seed (2 ^ 100 + 7)) 3
+
+-- `uniform` multiplies by this constant, which must be exactly `2 ^ (-53)`.
+#guard PCG64.twoPowNeg53.toBits == ((1 : Float).scaleB (-53)).toBits

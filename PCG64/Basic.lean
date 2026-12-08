@@ -116,11 +116,16 @@ next call, which then does not step the generator. The kept half survives interm
     let (x, g) := g.nextUInt64
     (x.toUInt32, { g with hasUInt32 := true, uinteger := (x >>> 32).toUInt32 })
 
+/-- `2 ^ (-53)`, given by its IEEE 754 encoding, so that `uniform` multiplies by a constant instead
+of calling `Float.scaleB` on every draw. -/
+def twoPowNeg53 : Float := Float.ofBits 0x3CA0000000000000
+
 /-- The next `Float` uniform on `[0, 1)`, together with the advanced generator, as NumPy's
-`next_double`: the top 53 bits of a 64-bit output, scaled by `2 ^ (-53)`. -/
+`next_double`: the top 53 bits of a 64-bit output, multiplied by `2 ^ (-53)`. A natural number
+below `2 ^ 53` converts to a `Float` exactly, and the product by a power of two is exact too. -/
 @[inline] def uniform (g : PCG64) : Float × PCG64 :=
   let (x, g) := g.nextUInt64
-  ((x >>> 11).toFloat.scaleB (-53), g)
+  ((x >>> 11).toFloat * twoPowNeg53, g)
 
 /-- Seed a generator from four 64-bit words, as the reference `pcg_setseq_128_srandom_r`:
 `stateHi:stateLo` is the initial state and `seqHi:seqLo` selects the stream, whose increment is
