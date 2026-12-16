@@ -2,6 +2,15 @@
 Copyright (c) 2026 Gaëtan Serré. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Gaëtan Serré
+
+This file contains code translated to Lean from NumPy 2.5.5 and modified. The original code is in
+`numpy/random/src/pcg64/pcg64.h`, which these notices cover:
+Copyright 2014 Melissa O'Neill <oneill@pcg-random.org>
+Copyright 2015 Robert Kern <robert.kern@gmail.com>
+Copyright (c) 2019 Kevin Sheppard. All rights reserved.
+Copyright (c) 2005-2025, NumPy Developers. All rights reserved.
+Its licenses (Apache 2.0, MIT and BSD 3-Clause) are reproduced in the files LICENSE and
+LICENSES/NumPy.md.
 -/
 module
 

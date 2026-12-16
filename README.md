@@ -97,3 +97,11 @@ The CI runs these commands.
   <https://simul.iro.umontreal.ca/testu01/tu01.html>
 * NumPy's [`pcg64.h`](https://github.com/numpy/numpy/blob/v2.5.5/numpy/random/src/pcg64/pcg64.h)
   and [`SeedSequence`](https://github.com/numpy/numpy/blob/v2.5.5/numpy/random/bit_generator.pyx).
+
+## License
+
+PCG64 is released under the Apache License 2.0, see [LICENSE](LICENSE). The generator and its
+seeding are translated from [NumPy](https://github.com/numpy/numpy), whose code is derived from that
+of Melissa O'Neill, the author of [PCG](https://www.pcg-random.org). The headers of these files give
+the copyright notices of the original code, and [LICENSES/NumPy.md](LICENSES/NumPy.md) reproduces
+its licenses.

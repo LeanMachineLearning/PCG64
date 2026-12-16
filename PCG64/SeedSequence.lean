@@ -2,6 +2,12 @@
 Copyright (c) 2026 Gaëtan Serré. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Gaëtan Serré
+
+This file contains code translated to Lean from NumPy 2.5.5 and modified. The original code is in
+`numpy/random/bit_generator.pyx`, which these notices cover:
+Copyright (c) 2015 Melissa E. O'Neill
+Copyright (c) 2019 NumPy Developers
+It is released under the MIT license, reproduced in the file LICENSES/NumPy.md.
 -/
 module
 
